@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { SpecialGiftsComponent } from './special-gifts.component';
+import { commonTestProviders } from '../../../../../../testing/test-providers';
 
 describe('CategorySliderComponent', () => {
   let component: SpecialGiftsComponent;
@@ -8,6 +9,7 @@ describe('CategorySliderComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      providers: [...commonTestProviders],
       imports: [SpecialGiftsComponent]
     })
     .compileComponents();

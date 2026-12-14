@@ -15,7 +15,7 @@ export const routes: Routes = [
         canActivate: [],
         loadChildren: () =>
           import('./feature/pages/home/home-main/home.route').then(
-            (c) => c.routes
+            (c) => c.routes,
           ),
       },
       { path: 'product-details/:id', component: ProductDetailsComponent },
@@ -25,7 +25,7 @@ export const routes: Routes = [
         canActivate: [],
         loadChildren: () =>
           import('./feature/pages/home/home-main/home.route').then(
-            (c) => c.routes
+            (c) => c.routes,
           ),
       },
       {
@@ -33,7 +33,7 @@ export const routes: Routes = [
         canActivate: [],
         loadChildren: () =>
           import('./feature/pages/all-category/AllCategory.route').then(
-            (c) => c.routes
+            (c) => c.routes,
           ),
       },
       {
@@ -47,7 +47,7 @@ export const routes: Routes = [
         canActivate: [],
         loadChildren: () =>
           import('./feature/pages/check-out/checkout.route').then(
-            (c) => c.routes
+            (c) => c.routes,
           ),
       },
       {
@@ -55,7 +55,7 @@ export const routes: Routes = [
         canActivate: [],
         loadChildren: () =>
           import('./feature/pages/static/delivery/delivery.route').then(
-            (c) => c.routes
+            (c) => c.routes,
           ),
       },
       {
@@ -63,7 +63,7 @@ export const routes: Routes = [
         canActivate: [],
         loadChildren: () =>
           import('./feature/pages/static/faqs/faqs.route').then(
-            (c) => c.routes
+            (c) => c.routes,
           ),
       },
       {
@@ -71,7 +71,7 @@ export const routes: Routes = [
         canActivate: [],
         loadChildren: () =>
           import('./feature/pages/static/policy/policy.route').then(
-            (c) => c.routes
+            (c) => c.routes,
           ),
       },
       {
@@ -79,7 +79,7 @@ export const routes: Routes = [
         canActivate: [],
         loadChildren: () =>
           import('./feature/pages/static/stores/stores.route').then(
-            (c) => c.routes
+            (c) => c.routes,
           ),
       },
     ],
@@ -89,7 +89,7 @@ export const routes: Routes = [
     path: 'auth',
     loadComponent: () =>
       import('./core/pages/auth-layout/auth-layout.component').then(
-        (c) => c.AuthLayoutComponent
+        (c) => c.AuthLayoutComponent,
       ),
   },
 ];

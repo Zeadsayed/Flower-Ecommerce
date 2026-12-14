@@ -2,13 +2,16 @@ import { TestBed } from '@angular/core/testing';
 import { HttpInterceptorFn } from '@angular/common/http';
 
 import { jwtInterceptor } from './jwt.interceptor';
+import { commonTestProviders } from '../../../testing/test-providers';
 
 describe('jwtInterceptor', () => {
   const interceptor: HttpInterceptorFn = (req, next) => 
     TestBed.runInInjectionContext(() => jwtInterceptor(req, next));
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
+    TestBed.configureTestingModule({
+      providers: [...commonTestProviders],
+      });
   });
 
   it('should be created', () => {

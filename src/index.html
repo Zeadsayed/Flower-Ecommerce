@@ -6,7 +6,29 @@
   <title>ROSE happy gift</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <meta name="description" content="ROSE happy gift — fresh flowers, bouquets and gifts, delivered.">
+  <meta name="theme-color" content="#F43F87" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1A1626" media="(prefers-color-scheme: dark)">
+
+  <!-- Applied before first paint so a dark-theme visitor never sees a flash of
+       the light theme. Kept in sync with ThemeService (src/app/core/services). -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('theme');
+        var dark = stored === 'dark' || (stored !== 'light' &&
+          window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', dark);
+      } catch (e) {
+        /* Private mode / storage disabled — fall through to the light theme. */
+      }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..700&family=Inter:wght@100..900&display=swap">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
 </head>
 

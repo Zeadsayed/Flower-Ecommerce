@@ -1,3 +1,13 @@
-<app-navbar />
-<router-outlet />
-<app-footer />
+<div class="flex min-h-dvh flex-col bg-canvas text-fg">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur">
+    <app-navbar />
+  </header>
+
+  <main id="main-content" class="flex-1">
+    <router-outlet />
+  </main>
+
+  <app-footer />
+</div>

@@ -3,11 +3,11 @@
     <div class="content space-y-2">
         <div class="flex justify-between text-gray-700">
             <span class="title">Sub Total:</span>
-            <span class="sub">${{cartData.totalPrice}}</span>
+            <span class="sub">${{ subTotal() | number: '1.2-2' }}</span>
         </div>
         <div class="flex justify-between text-gray-700">
             <span class="title">Discount:</span>
-            <span class="sub">${{cartData.discount}}</span>
+            <span class="sub">${{ discount() | number: '1.2-2' }}</span>
         </div>
         <div class="flex justify-between text-gray-700">
             <span class="title">Shipping:</span>
@@ -15,11 +15,11 @@
         </div>
         <div class="flex justify-between text-gray-700">
             <span class="title">Taxes:</span>
-            <span class="sub">${{cartData.totalPrice * 0.14 | number: '1.1'}}</span>
+            <span class="sub">${{ taxes() | number: '1.2-2' }}</span>
         </div>
         <div class="flex justify-between mt-4 text-xl font-bold">
             <span class="title">Total:</span>
-            <span class="sub-total">${{cartData.discount + cartData.totalPrice + (cartData.totalPrice * 0.14)}}</span>
+            <span class="sub-total">${{ total() | number: '1.2-2' }}</span>
         </div>
     </div>
     <div class="flex justify-end">

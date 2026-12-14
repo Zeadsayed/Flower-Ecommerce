@@ -1,0 +1,57 @@
+// Legacy button/input classes.
+//
+// These are retained only so pages that haven't migrated to <ui-button> and
+// <ui-form-field> keep rendering during the redesign. They now read from the
+// semantic tokens, so they follow dark mode. Delete this file once no template
+// references .btn-primary / .btn-rounded / .auth-button / .auth-input.
+
+.btn {
+  z-index: 1;
+  border: none;
+  padding: 10px 20px;
+  position: relative;
+  border-radius: 0.625rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: fit-content;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 14px;
+  transition: background-color 150ms ease;
+}
+
+.btn-primary {
+  @extend .btn;
+  color: rgb(var(--color-primary-fg));
+  background-color: rgb(var(--color-primary));
+
+  &:hover {
+    background-color: rgb(var(--color-primary-hover));
+  }
+}
+
+.btn-rounded {
+  @extend .btn-primary;
+  padding: 8px 20px;
+  border-radius: 9999px;
+}
+
+.auth-button {
+  @extend .btn-primary;
+  height: 50px;
+  padding: 0 31px;
+  gap: 8px;
+  border-radius: 9999px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 50px;
+  text-align: center;
+}
+
+.auth-input {
+  border-radius: 20px;
+  padding: 8px;
+  box-shadow: var(--shadow-card);
+}

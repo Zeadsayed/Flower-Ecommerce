@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { SidebarCategoryComponent } from './sidebar-category.component';
+import { commonTestProviders } from '../../../../../testing/test-providers';
 
 describe('SidebarCategoryComponent', () => {
   let component: SidebarCategoryComponent;
@@ -8,6 +9,7 @@ describe('SidebarCategoryComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      providers: [...commonTestProviders],
       imports: [SidebarCategoryComponent]
     })
     .compileComponents();

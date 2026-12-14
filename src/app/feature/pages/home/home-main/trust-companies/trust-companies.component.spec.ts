@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { TrustCompaniesComponent } from './trust-companies.component';
+import { commonTestProviders } from '../../../../../../testing/test-providers';
 
 describe('TrustCompaniesComponent', () => {
   let component: TrustCompaniesComponent;
@@ -8,6 +9,7 @@ describe('TrustCompaniesComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      providers: [...commonTestProviders],
       imports: [TrustCompaniesComponent]
     })
     .compileComponents();

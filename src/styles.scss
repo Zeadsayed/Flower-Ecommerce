@@ -1,33 +1,57 @@
-@use '../public/scss/base/variables';
-@use '../public/scss/utilities/color';
-@use '../public//scss/components/buttons.scss';
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@400..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
-body {
-  font-family: 'Roboto', sans-serif;
-  
-}
-html {
-  scroll-behavior: smooth;
-}
+/* Resolved via stylePreprocessorOptions.includePaths -> ["src/styles"] in angular.json. */
+@use "base/tokens";
+@use "components/buttons";
 
-/* You can add global styles to this file, and also import other style files */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@layer utilities{
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
 
-    .text-primary{
+  body {
+    @apply bg-canvas text-fg font-sans antialiased;
+  }
 
-        color: #F82BA9;
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-fg;
+  }
 
-@layer utilities {
-    .text-primary {
-      color: #F82BA9;
+  /* Preflight strips the default outline; put a token-aware one back so
+     keyboard focus stays visible against either theme. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-canvas;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
     }
-    .text-dark-blue {
-      color: #160E4B;
-    }
-}
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
     }
   }
+}
+
+@layer components {
+  /* The single canonical page width + gutter. Replaces the seven ad-hoc
+     container/max-width/padding combinations the pages each used to invent. */
+  .container-page {
+    @apply mx-auto w-full max-w-screen-xl px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Jump target for the skip link in the main layout. */
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50
+      focus:rounded-btn focus:bg-surface focus:px-4 focus:py-2 focus:text-fg focus:shadow-overlay;
+  }
+}
